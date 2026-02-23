@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gジェネエターナル 機体Tier表 2026年2月版</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #060d1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: 'Noto Sans JP', sans-serif;
+  color: white;
+  user-select: none;
+}
+
+/* ── Navigation Bar ── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(6,13,26,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.5rem;
+  gap: 1rem;
+}
+
+#nav-slides {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.nav-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-dot.active { background: #3b82f6; transform: scale(1.3); }
+
+#nav-btns { display: flex; gap: 0.5rem; align-items: center; }
+
+.nav-btn {
+  background: rgba(30,41,59,0.8);
+  border: 1px solid rgba(148,163,184,0.25);
+  color: #cbd5e1;
+  padding: 0.4rem 1rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+.nav-btn:hover { background: rgba(59,130,246,0.25); color: #fff; border-color: #3b82f6; }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+#slide-counter {
+  color: #94a3b8;
+  font-size: 0.8rem;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ── Slide Viewport ── */
+#viewport {
+  margin-top: 56px;
+  width: 100vw;
+  height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.slide-wrapper {
+  width: 1280px;
+  height: 720px;
+  transform-origin: center center;
+  position: relative;
+}
+
+section.slide {
+  display: none;
+  width: 1280px;
+  height: 720px;
+  position: absolute;
+  top: 0; left: 0;
+  animation: fadeIn 0.3s ease;
+}
+section.slide.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ═══════════════════════════════════════
+   SLIDE 1 — タイトル
+═══════════════════════════════════════ */
+.s1 {
+  background-color: #0f172a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.s1 .bg-a1 {
+  position: absolute; top:-150px; left:-100px;
+  width:600px; height:600px;
+  background:#1e3a8a; border-radius:50%;
+  opacity:.4; filter:blur(100px);
+}
+.s1 .bg-a2 {
+  position: absolute; bottom:-150px; right:-100px;
+  width:700px; height:700px;
+  background:#312e81; border-radius:50%;
+  opacity:.3; filter:blur(120px);
+}
+.s1 .bg-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.s1 .corner { position:absolute; width:150px; height:150px; border:2px solid rgba(255,255,255,.1); }
+.s1 .tl { top:20px; left:20px; border-right:none; border-bottom:none; }
+.s1 .br { bottom:20px; right:20px; border-left:none; border-top:none; }
+.s1 .content {
+  position:relative; z-index:10;
+  text-align:center; width:80%;
+  display:flex; flex-direction:column; align-items:center;
+}
+.s1 .eyebrow { color:#60a5fa; font-weight:700; letter-spacing:.2em; font-size:.85rem; text-transform:uppercase; margin-bottom:.75rem; }
+.s1 .title-main { font-size:5rem; font-weight:900; line-height:1.1; letter-spacing:.05em; text-shadow:0 4px 10px rgba(0,0,0,.5); }
+.s1 .divider { height:4px; width:80px; background:#3b82f6; border-radius:2px; margin:1rem auto; }
+.s1 .title-sub { font-size:3rem; font-weight:700; color:#93c5fd; letter-spacing:.1em; }
+.s1 .info-card {
+  background:rgba(30,41,59,.7); border:1px solid rgba(148,163,184,.2);
+  border-left:4px solid #3b82f6;
+  padding:2rem 3rem; border-radius:1rem;
+  box-shadow:0 10px 25px -5px rgba(0,0,0,.3);
+  max-width:800px; width:100%; margin-top:2.5rem;
+}
+.s1 .tag-pill {
+  display:inline-block; padding:.25rem .75rem;
+  background:#2563eb; color:#fff;
+  border-radius:9999px; font-size:.875rem; font-weight:600;
+  margin-bottom:1rem;
+}
+.s1 .meta { display:flex; justify-content:center; gap:2rem; margin-top:2.5rem; color:#94a3b8; font-size:.9rem; }
+
+/* ═══════════════════════════════════════
+   SLIDE 2 — 評価基準
+═══════════════════════════════════════ */
+.s2 { background:#0f172a; overflow:hidden; display:flex; flex-direction:column; }
+.s2 .bg-c1 { position:absolute; top:-100px; right:-50px; width:500px; height:500px; background:#1e3a8a; border-radius:50%; opacity:.2; filter:blur(80px); }
+.s2 .bg-c2 { position:absolute; bottom:-100px; left:-50px; width:400px; height:400px; background:#312e81; border-radius:50%; opacity:.2; filter:blur(80px); }
+.s2 .hdr { padding:2rem 4rem 1.5rem; z-index:10; border-bottom:1px solid rgba(148,163,184,.2); background:rgba(15,23,42,.8); }
+.s2 .hdr h1 { font-size:2.5rem; font-weight:900; }
+.s2 .hdr p { color:#93c5fd; font-size:1.1rem; margin-top:.25rem; }
+.s2 .body { flex:1; display:flex; padding:2rem 4rem; gap:3rem; z-index:10; align-items:stretch; position:relative; }
+.s2 .col {
+  flex:1; background:rgba(30,41,59,.5); border-radius:1rem;
+  border:1px solid rgba(148,163,184,.1);
+  padding:2rem; display:flex; flex-direction:column;
+}
+.s2 .col-hdr { display:flex; align-items:center; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:2px solid; }
+.s2 .col-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin-right:1rem; }
+.s2 .pve-col { border-bottom-color:#3b82f6; }
+.s2 .pvp-col { border-bottom-color:#ec4899; }
+.s2 .pve-icon { background:rgba(59,130,246,.2); color:#60a5fa; }
+.s2 .pvp-icon { background:rgba(236,72,153,.2); color:#f472b6; }
+.s2 .pve-title { color:#60a5fa; }
+.s2 .pvp-title { color:#f472b6; }
+.s2 .li { display:flex; margin-bottom:1.25rem; align-items:flex-start; }
+.s2 .bullet { min-width:8px; height:8px; border-radius:50%; margin-top:.6rem; margin-right:1rem; }
+.s2 .pve-b { background:#60a5fa; } .s2 .pvp-b { background:#f472b6; }
+.s2 .li h4 { font-size:1.1rem; font-weight:700; margin-bottom:.25rem; }
+.s2 .li p { font-size:.95rem; color:#cbd5e1; line-height:1.5; }
+.s2 .hint {
+  background:rgba(15,23,42,.6); border-radius:.5rem; padding:.5rem 1rem;
+  margin-top:auto; font-size:.85rem; color:#94a3b8; text-align:center;
+  border:1px dashed rgba(148,163,184,.3);
+}
+.s2 .vs {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  background:#0f172a; border:2px solid #475569; color:#94a3b8;
+  width:50px; height:50px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:1.2rem; z-index:20;
+  box-shadow:0 0 15px rgba(0,0,0,.5);
+}
+
+/* ═══════════════════════════════════════
+   SHARED — tier slides header
+═══════════════════════════════════════ */
+.tier-slide { background:#0f172a; overflow:hidden; display:flex; flex-direction:column; }
+.tier-slide .bg-a { position:absolute; top:-50px; left:-50px; width:300px; height:300px; border-radius:50%; opacity:.2; filter:blur(80px); }
+.tier-slide .bg-b { position:absolute; bottom:-50px; right:-50px; width:400px; height:400px; border-radius:50%; opacity:.2; filter:blur(80px); }
+.tier-slide .hdr {
+  padding:1.5rem 3rem 1rem; z-index:10;
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid rgba(148,163,184,.2);
+  background:rgba(15,23,42,.9);
+}
+.tier-slide .hdr h1 { font-size:2.2rem; font-weight:900; text-shadow:0 2px 4px rgba(0,0,0,.5); }
+.tier-slide .hdr p { font-size:1rem; color:#94a3b8; margin-top:.25rem; }
+
+/* ═══════════════════════════════════════
+   SLIDE 3 — Tier0 SSS
+═══════════════════════════════════════ */
+.s3 .bg-a { background:#1e3a8a; } .s3 .bg-b { background:#4c1d95; }
+.s3 .badge { background:#b45309; color:#fffbeb; padding:.5rem 1.5rem; border-radius:.5rem; font-weight:800; font-size:1.5rem; border:2px solid #fbbf24; box-shadow:0 0 15px rgba(251,191,36,.3); }
+.s3 .hdr h1 { color:#fbbf24; }
+.s3 .grid { display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(3,1fr); gap:1rem; padding:1.5rem 3rem; flex:1; z-index:10; overflow:hidden; }
+.s3 .card { background:rgba(30,41,59,.6); border:1px solid rgba(148,163,184,.2); border-radius:.75rem; padding:.85rem; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.s3 .card::before { content:''; position:absolute; top:0; left:0; width:4px; height:100%; background:#fbbf24; }
+.s3 .card-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:.5rem; padding-left:.5rem; }
+.s3 .card-name { font-size:1rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s3 .card-desc { font-size:.75rem; color:#cbd5e1; line-height:1.4; flex:1; padding-left:.5rem; }
+.s3 .tags { display:flex; gap:.25rem; margin-top:.5rem; padding-left:.5rem; flex-wrap:wrap; }
+.s3 .tag { font-size:.65rem; padding:.1rem .4rem; border-radius:4px; background:rgba(59,130,246,.2); color:#93c5fd; border:1px solid rgba(59,130,246,.3); }
+.s3 .htag { background:rgba(245,158,11,.2); color:#fcd34d; border-color:rgba(245,158,11,.3); }
+
+/* ═══════════════════════════════════════
+   SLIDE 4 — Tier1 SS
+═══════════════════════════════════════ */
+.s4 .bg-a { background:#1e3a8a; } .s4 .bg-b { background:#4c1d95; }
+.s4 .hdr { padding:1rem 3rem .5rem; }
+.s4 .hdr h1 { font-size:2rem; } .s4 .hdr p { font-size:.9rem; }
+.s4 .badge { background:#b91c1c; color:#fef2f2; padding:.4rem 1.2rem; border-radius:.5rem; font-weight:800; font-size:1.3rem; border:2px solid #ef4444; box-shadow:0 0 15px rgba(239,68,68,.3); }
+.s4 .grid { display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(4,1fr); gap:.75rem; padding:1rem 3rem; flex:1; z-index:10; overflow:hidden; }
+.s4 .card { background:rgba(30,41,59,.6); border:1px solid rgba(148,163,184,.2); border-radius:.5rem; padding:.6rem; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.s4 .card::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:#ef4444; }
+.s4 .card-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:.25rem; padding-left:.5rem; }
+.s4 .card-name { font-size:.85rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.s4 .card-desc { font-size:.7rem; color:#cbd5e1; line-height:1.3; flex:1; padding-left:.5rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.s4 .tags { display:flex; gap:.25rem; margin-top:.25rem; padding-left:.5rem; flex-wrap:wrap; }
+.s4 .tag { font-size:.6rem; padding:.1rem .3rem; border-radius:3px; background:rgba(59,130,246,.15); color:#93c5fd; border:1px solid rgba(59,130,246,.25); white-space:nowrap; }
+.s4 .htag { background:rgba(239,68,68,.15); color:#fca5a5; border-color:rgba(239,68,68,.25); }
+
+/* ═══════════════════════════════════════
+   SLIDE 5 — Tier2-3 S
+═══════════════════════════════════════ */
+.s5 .bg-a { background:#1e3a8a; } .s5 .bg-b { background:#4c1d95; }
+.s5 .badge { background:#1e40af; color:#dbeafe; padding:.5rem 1.5rem; border-radius:.5rem; font-weight:800; font-size:1.5rem; border:2px solid #3b82f6; box-shadow:0 0 15px rgba(59,130,246,.3); }
+.s5 .grid { display:grid; grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(2,1fr); gap:1.5rem; padding:2rem 3rem; flex:1; z-index:10; overflow:hidden; }
+.s5 .card { background:rgba(30,41,59,.6); border:1px solid rgba(148,163,184,.2); border-radius:1rem; padding:1.5rem; display:flex; flex-direction:column; position:relative; overflow:hidden; }
+.s5 .card::before { content:''; position:absolute; top:0; left:0; width:6px; height:100%; background:#3b82f6; }
+.s5 .card-hdr { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem; padding-left:.5rem; border-bottom:1px solid rgba(148,163,184,.1); padding-bottom:.5rem; }
+.s5 .card-name { font-size:1.4rem; font-weight:700; }
+.s5 .card-sub { font-size:.9rem; color:#93c5fd; margin-top:.2rem; font-weight:500; }
+.s5 .card-desc { font-size:.95rem; color:#cbd5e1; line-height:1.6; flex:1; padding-left:.5rem; }
+.s5 .tags { display:flex; gap:.5rem; margin-top:1rem; padding-left:.5rem; flex-wrap:wrap; }
+.s5 .tag { font-size:.8rem; padding:.25rem .75rem; border-radius:9999px; background:rgba(59,130,246,.15); color:#93c5fd; border:1px solid rgba(59,130,246,.25); }
+.s5 .htag { background:rgba(37,99,235,.25); color:#bfdbfe; border-color:rgba(37,99,235,.4); }
+.s5 .icon-box { width:40px; height:40px; background:rgba(15,23,42,.5); border-radius:8px; display:flex; align-items:center; justify-content:center; color:#60a5fa; font-size:1.2rem; flex-shrink:0; }
+
+/* ═══════════════════════════════════════
+   SLIDE 6 — 無課金おすすめ
+═══════════════════════════════════════ */
+.s6 { background:#0f172a; overflow:hidden; display:flex; flex-direction:column; }
+.s6 .bg-a { position:absolute; top:-50px; right:-50px; width:300px; height:300px; background:#059669; border-radius:50%; opacity:.15; filter:blur(80px); }
+.s6 .bg-b { position:absolute; bottom:-50px; left:-50px; width:400px; height:400px; background:#0ea5e9; border-radius:50%; opacity:.15; filter:blur(80px); }
+.s6 .hdr { padding:1.5rem 3rem 1rem; z-index:10; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(148,163,184,.2); background:rgba(15,23,42,.9); }
+.s6 .hdr h1 { font-size:2.2rem; font-weight:900; text-shadow:0 2px 4px rgba(0,0,0,.5); }
+.s6 .hdr p { font-size:1rem; color:#94a3b8; margin-top:.25rem; }
+.s6 .badge { background:#0f766e; color:#ccfbf1; padding:.5rem 1.5rem; border-radius:.5rem; font-weight:800; font-size:1.2rem; border:2px solid #14b8a6; box-shadow:0 0 15px rgba(20,184,166,.3); display:flex; align-items:center; gap:.5rem; }
+.s6 .body { display:flex; gap:2rem; padding:2rem 3rem; flex:1; z-index:10; overflow:hidden; }
+.s6 .col { flex:1; display:flex; flex-direction:column; gap:1.5rem; }
+.s6 .card { background:rgba(30,41,59,.6); border:1px solid rgba(148,163,184,.2); border-radius:1rem; padding:1.5rem; position:relative; }
+.s6 .card.hl { border-color:rgba(56,189,248,.4); background:rgba(30,41,59,.8); }
+.s6 .card-hdr { display:flex; align-items:center; margin-bottom:1rem; border-bottom:1px dashed rgba(148,163,184,.3); padding-bottom:.5rem; }
+.s6 .card-icon { width:36px; height:36px; background:rgba(15,23,42,.6); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-right:.75rem; color:#38bdf8; }
+.s6 .card-title { font-size:1.25rem; font-weight:700; color:#f0f9ff; }
+.s6 .cl { list-style:none; }
+.s6 .ci { display:flex; align-items:flex-start; margin-bottom:.75rem; font-size:.95rem; color:#cbd5e1; line-height:1.5; }
+.s6 .ci:last-child { margin-bottom:0; }
+.s6 .ci .chk { color:#10b981; margin-right:.75rem; margin-top:.2rem; flex-shrink:0; }
+.s6 .imp { color:#fbbf24; font-weight:700; }
+.s6 .ubadge { display:inline-block; background:rgba(59,130,246,.2); color:#93c5fd; padding:.1rem .5rem; border-radius:4px; font-size:.85rem; margin:0 .2rem; border:1px solid rgba(59,130,246,.3); }
+.s6 .pbar { background:rgba(15,23,42,.5); border-radius:.5rem; padding:.75rem 1rem; margin-top:auto; display:flex; justify-content:space-between; align-items:center; font-size:.9rem; color:#94a3b8; border:1px solid rgba(148,163,184,.2); }
+.s6 .ps { display:flex; align-items:center; font-weight:700; }
+.s6 .arr { color:#64748b; margin:0 .5rem; font-size:.8rem; }
+
+/* ═══════════════════════════════════════
+   SLIDE 7 — まとめ
+═══════════════════════════════════════ */
+.s7 { background:#0f172a; overflow:hidden; display:flex; flex-direction:column; }
+.s7 .bg-a { position:absolute; top:-100px; right:-100px; width:600px; height:600px; background:#1e3a8a; border-radius:50%; opacity:.2; filter:blur(80px); }
+.s7 .bg-b { position:absolute; bottom:-150px; left:-100px; width:500px; height:500px; background:#7c2d12; border-radius:50%; opacity:.15; filter:blur(80px); }
+.s7 .hdr { padding:2rem 4rem 1rem; z-index:10; border-bottom:1px solid rgba(148,163,184,.2); background:rgba(15,23,42,.9); display:flex; justify-content:space-between; align-items:center; }
+.s7 .hdr h1 { font-size:2.5rem; font-weight:900; }
+.s7 .hdr p { font-size:1.1rem; color:#94a3b8; margin-top:.5rem; }
+.s7 .badge { background:#4338ca; color:#e0e7ff; padding:.5rem 1.5rem; border-radius:.5rem; font-weight:800; font-size:1.2rem; border:2px solid #6366f1; box-shadow:0 0 15px rgba(99,102,241,.3); display:flex; align-items:center; gap:.5rem; }
+.s7 .body { display:flex; padding:2rem 4rem; gap:3rem; flex:1; z-index:10; }
+.s7 .col { flex:1; display:flex; flex-direction:column; gap:1.5rem; }
+.s7 .sec-title { font-size:1.5rem; font-weight:700; display:flex; align-items:center; gap:.75rem; border-left:5px solid; padding-left:1rem; }
+.s7 .t-sum { border-color:#3b82f6; color:#60a5fa; }
+.s7 .t-act { border-color:#f59e0b; color:#fbbf24; }
+.s7 .sc { background:rgba(30,41,59,.6); border:1px solid rgba(59,130,246,.2); border-radius:1rem; padding:1.25rem; display:flex; align-items:flex-start; gap:1rem; }
+.s7 .si { width:48px; height:48px; background:rgba(59,130,246,.2); color:#60a5fa; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; flex-shrink:0; }
+.s7 .st h3 { font-size:1.1rem; font-weight:700; margin-bottom:.25rem; }
+.s7 .st p { font-size:.95rem; color:#cbd5e1; line-height:1.5; }
+.s7 .st .hl { color:#93c5fd; font-weight:700; }
+.s7 .al { display:flex; flex-direction:column; gap:1rem; }
+.s7 .as { background:rgba(30,41,59,.6); border:1px solid rgba(245,158,11,.2); border-radius:.75rem; padding:1rem 1.25rem; display:flex; align-items:center; }
+.s7 .sn { background:#b45309; color:#fffbeb; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; margin-right:1rem; flex-shrink:0; border:2px solid #fbbf24; }
+.s7 .sc2 { font-size:1rem; color:#e2e8f0; font-weight:500; }
+.s7 .sc2 .hl { color:#fbbf24; font-weight:700; }
+.s7 .footer { background:rgba(15,23,42,.8); border-top:1px solid rgba(148,163,184,.2); padding:1rem 4rem; text-align:center; font-size:1rem; color:#94a3b8; }
+</style>
+</head>
+<body>
+
+<!-- ── Navigation ── -->
+<nav id="nav">
+  <div id="nav-slides">
+    <button class="nav-dot active" onclick="goTo(0)" title="スライド1"></button>
+    <button class="nav-dot" onclick="goTo(1)" title="スライド2"></button>
+    <button class="nav-dot" onclick="goTo(2)" title="スライド3"></button>
+    <button class="nav-dot" onclick="goTo(3)" title="スライド4"></button>
+    <button class="nav-dot" onclick="goTo(4)" title="スライド5"></button>
+    <button class="nav-dot" onclick="goTo(5)" title="スライド6"></button>
+    <button class="nav-dot" onclick="goTo(6)" title="スライド7"></button>
+  </div>
+  <div id="nav-btns">
+    <button class="nav-btn" id="btn-prev" onclick="prev()">◀ 前へ</button>
+    <span id="slide-counter">1 / 7</span>
+    <button class="nav-btn" id="btn-next" onclick="next()">次へ ▶</button>
+  </div>
+</nav>
+
+<!-- ── Slide Viewport ── -->
+<div id="viewport">
+  <div class="slide-wrapper" id="wrapper">
+
+    <!-- ════ SLIDE 1 ════ -->
+    <section class="slide s1 active">
+      <div class="bg-a1"></div>
+      <div class="bg-a2"></div>
+      <div class="bg-grid"></div>
+      <div class="corner tl"></div>
+      <div class="corner br"></div>
+      <div class="content">
+        <p class="eyebrow">SD Gundam G Generation Eternal</p>
+        <div>
+          <h1 class="title-main">機体Tier表</h1>
+          <div class="divider"></div>
+          <h2 class="title-sub">2026年2月版</h2>
+        </div>
+        <div class="info-card">
+          <div style="display:flex;flex-direction:column;align-items:center;">
+            <span class="tag-pill"><i class="fas fa-users" style="margin-right:.5rem"></i>対象: 無課金ユーザー</span>
+            <p style="font-size:1.25rem;font-weight:700;margin-bottom:.75rem;line-height:1.6;">現環境の上位30機体と理由を把握し、<br>育成・編成判断に活用する</p>
+            <p style="font-size:.875rem;color:#cbd5e1;">高難易度・マスターリーグ対応</p>
+          </div>
+        </div>
+        <div class="meta">
+          <div style="display:flex;align-items:center;gap:.5rem;"><i class="far fa-calendar-alt" style="color:#60a5fa"></i>作成日: 2026年2月23日</div>
+          <div style="width:1px;background:#475569;height:1rem;align-self:center;"></div>
+          <div style="display:flex;align-items:center;gap:.5rem;"><i class="fas fa-database" style="color:#60a5fa"></i>出典: 各種最新Tier情報参照</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ SLIDE 2 ════ -->
+    <section class="slide s2">
+      <div class="bg-c1"></div>
+      <div class="bg-c2"></div>
+      <header class="hdr">
+        <h1>評価基準（Tier選定の根拠）</h1>
+        <p>2つの主要モード「高難易度攻略」と「マスターリーグ」それぞれの視点で評価</p>
+      </header>
+      <div class="body">
+        <div class="vs">VS</div>
+        <!-- PvE -->
+        <div class="col">
+          <div class="col-hdr pve-col">
+            <div class="col-icon pve-icon"><i class="fas fa-dungeon"></i></div>
+            <div>
+              <h2 style="font-size:1.5rem;font-weight:700;" class="pve-title">高難易度・攻略</h2>
+              <p style="font-size:.875rem;color:#94a3b8;">エターナルロード / イベントEX</p>
+            </div>
+          </div>
+          <div class="li"><div class="bullet pve-b"></div><div class="item-content"><h4>射程距離の優位性</h4><p>敵の射程外から攻撃できる「射程5」以上のEX武装や、反撃を受けない長射程武装の有無を最重視。</p></div></div>
+          <div class="li"><div class="bullet pve-b"></div><div class="item-content"><h4>火力と殲滅力</h4><p>単体への瞬間火力だけでなく、大量の敵を処理するためのMAP兵器の性能やDPSを評価。</p></div></div>
+          <div class="li"><div class="bullet pve-b"></div><div class="item-content"><h4>継戦能力</h4><p>長期戦に耐えうるEN回復、HP自己回復、被ダメージ軽減アビリティ、緊急時の脱出機能など。</p></div></div>
+          <div class="li"><div class="bullet pve-b"></div><div class="item-content"><h4>地形適性と機動力</h4><p>様々なマップに出撃できる地形適性の広さと、迅速な進軍を可能にする移動力。</p></div></div>
+          <div class="hint"><i class="fas fa-check-circle" style="color:#3b82f6;margin-right:.25rem"></i>生存しながら一方的に攻撃できる機体を高評価</div>
+        </div>
+        <!-- PvP -->
+        <div class="col">
+          <div class="col-hdr pvp-col">
+            <div class="col-icon pvp-icon"><i class="fas fa-trophy"></i></div>
+            <div>
+              <h2 style="font-size:1.5rem;font-weight:700;" class="pvp-title">マスターリーグ</h2>
+              <p style="font-size:.875rem;color:#94a3b8;">対人戦（PvP）コンテンツ</p>
+            </div>
+          </div>
+          <div class="li"><div class="bullet pvp-b"></div><div class="item-content"><h4>シリーズ・タグ相性</h4><p>強力なグループバフを受けられるタグ構成や、特定シリーズ編成でのシナジー効果。</p></div></div>
+          <div class="li"><div class="bullet pvp-b"></div><div class="item-content"><h4>支援・サポート力</h4><p>相手の防御力を下げるデバフ、被ダメージ上昇付与、味方を守る支援防御の性能。</p></div></div>
+          <div class="li"><div class="bullet pvp-b"></div><div class="item-content"><h4>初動性能と機動性</h4><p>開幕から相手に圧力をかけられる移動力と射程、行動順に関わる機動性ステータス。</p></div></div>
+          <div class="li"><div class="bullet pvp-b"></div><div class="item-content"><h4>メタ環境への適応</h4><p>流行している「耐久編成」や「回避編成」に対する明確な回答（対策手段）を持っているか。</p></div></div>
+          <div class="hint"><i class="fas fa-check-circle" style="color:#ec4899;margin-right:.25rem"></i>味方との連携や特定の役割遂行能力を高評価</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ SLIDE 3 ════ -->
+    <section class="slide tier-slide s3">
+      <div class="bg-a"></div>
+      <div class="bg-b"></div>
+      <header class="hdr">
+        <div class="title-group">
+          <h1>Tier0（SSS）最上位機体</h1>
+          <p>現環境における最強クラスの12機体</p>
+        </div>
+        <div class="badge">SSS RANK</div>
+      </header>
+      <div class="grid">
+        <div class="card"><div class="card-hdr"><p class="card-name">サザビー(EX)</p></div><p class="card-desc">射程5の高威力武装を持ち、敵から遠いほど与ダメージ上昇。被弾で火力UPするアビリティも強力。</p><div class="tags"><span class="tag htag">射程5</span><span class="tag">火力UP</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ストライクフリーダム(EX)</p></div><p class="card-desc">広範囲＆高火力の武装に加え、毎ターンEN回復で継戦能力が高い。水上以外への出撃が可能で汎用性◎。</p><div class="tags"><span class="tag htag">EN回復</span><span class="tag">広範囲</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">Zガンダム(EX)</p></div><p class="card-desc">射程4の高威力EX武装持ち。特定条件下で攻撃力が最大35%UP。水上以外出撃可で地形適性も優秀。</p><div class="tags"><span class="tag htag">高火力</span><span class="tag">適性◯</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">Hi-νガンダム(EX)</p></div><p class="card-desc">前方広範囲の強力なMAP兵器を所持。チャンスステップ2回や射程延長が可能で殲滅力が非常に高い。</p><div class="tags"><span class="tag htag">MAP兵器</span><span class="tag">再行動</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">覚醒ユニコーン(EX)</p></div><p class="card-desc">使いやすい防御デバフとダメージ軽減アビリティを持つ。ステータス全体が高水準で攻守に優れる。</p><div class="tags"><span class="tag">防御デバフ</span><span class="tag">軽減</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ゴッドガンダム(EX)</p></div><p class="card-desc">条件下での瞬間火力はトップクラス。ダメージ軽減アビリティも持ち、高難易度ボスキラーとして活躍。</p><div class="tags"><span class="tag htag">瞬間火力</span><span class="tag">軽減</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">バルバトスルプスレクス(EX)</p></div><p class="card-desc">クリティカル込みの対単体火力が突出。EX武装の倍率が高く、同シリーズパイロットとの相性も抜群。</p><div class="tags"><span class="tag htag">対単体</span><span class="tag">クリティカル</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">Ξガンダム(EX)</p></div><p class="card-desc">ダメージ軽減と移動力上昇の強力なアビリティ。優秀な地形適性と高火力EX武装で先制攻撃が得意。</p><div class="tags"><span class="tag">移動UP</span><span class="tag">地形適性</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">キャリバーン(最終決戦)(EX)</p></div><p class="card-desc">地形適性が優秀で射程の長い武装が多い。対ビーム耐性アビリティを持ち、特定の敵に対して有利。</p><div class="tags"><span class="tag">長射程</span><span class="tag">対ビーム</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">デスティニーガンダム(EX)</p></div><p class="card-desc">高難易度/ML双方で評価が高い万能機。地形適性が良く、アビリティで火力を更に伸ばせる。</p><div class="tags"><span class="tag htag">万能</span><span class="tag">高難度/ML</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ガンダムDX(EX)</p></div><p class="card-desc">非常に高火力なMAP兵器を持つ。「超一撃」状態で移動力が上昇し、殲滅速度が加速する。</p><div class="tags"><span class="tag htag">超火力MAP</span><span class="tag">移動UP</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">レッドフレーム改(EX)</p></div><p class="card-desc">扱いやすいMAP兵器と回復可能なEX武装を併せ持つ。攻撃力も非常に高く、長期戦にも強い。</p><div class="tags"><span class="tag">回復EX</span><span class="tag">高攻撃力</span></div></div>
+      </div>
+    </section>
+
+    <!-- ════ SLIDE 4 ════ -->
+    <section class="slide tier-slide s4">
+      <div class="bg-a"></div>
+      <div class="bg-b"></div>
+      <header class="hdr">
+        <div class="title-group">
+          <h1>Tier1（SS）強力機体</h1>
+          <p>高難易度・対人戦で主力級の活躍を見せる14機体</p>
+        </div>
+        <div class="badge">SS RANK</div>
+      </header>
+      <div class="grid">
+        <div class="card"><div class="card-hdr"><p class="card-name">Fインパルス(EX)</p></div><p class="card-desc">防御低下や特殊デバフを持ち、射程のバランスが良い。物理・ビームの撃ち分けが可能。</p><div class="tags"><span class="tag htag">デバフ</span><span class="tag">射程バランス</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">バンシィ・ノルン(EX)</p></div><p class="card-desc">2回の支援防御に加え、強力な攻撃力ダウンデバフを付与。耐久型の支援機として優秀。</p><div class="tags"><span class="tag htag">支援防御</span><span class="tag">攻撃ダウン</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">キュベレイ(ZZ)(EX)</p></div><p class="card-desc">射程2-5のEX武装を持ち、移動力5で立ち回りが非常に快適。遠距離から一方的に攻撃可能。</p><div class="tags"><span class="tag">射程2-5</span><span class="tag">高機動</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">フルアーマーZZ(EX)</p></div><p class="card-desc">被弾ごとに防御力が上昇。MAP兵器で攻撃力減少を広範囲に撒ける耐久型。</p><div class="tags"><span class="tag htag">被弾強化</span><span class="tag">MAPデバフ</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ジオング(EX)</p></div><p class="card-desc">長射程のEX武装と対ビーム耐性を持ち汎用性が高い。宇宙適性Sで機動力も確保しやすい。</p><div class="tags"><span class="tag">対ビーム</span><span class="tag">長射程EX</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ガンダムF91(EX)</p></div><p class="card-desc">長射程と優秀な地形適性を両立。マスターリーグでも機動力を活かした運用が可能。</p><div class="tags"><span class="tag">適性優秀</span><span class="tag">高機動</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">試作3号機(EX)</p></div><p class="card-desc">撃墜されても脱出して戦闘継続が可能。実質2体分の耐久力で味方を守り長期戦に強い。</p><div class="tags"><span class="tag htag">脱出機能</span><span class="tag">高耐久</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ノイエ・ジール(EX)</p></div><p class="card-desc">長射程、MAP兵器、地形適性の全てが高水準。大型MAならではの圧倒的な制圧力を誇る。</p><div class="tags"><span class="tag">総合力</span><span class="tag">MA火力</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">エアリアル改修型(EX)</p></div><p class="card-desc">長射程からデバフを付与でき、地形適性も優秀。継戦能力が高く安定した運用が可能。</p><div class="tags"><span class="tag">長射程デバフ</span><span class="tag">安定性</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">シナンジュ(EX)</p></div><p class="card-desc">長射程のデバフ武装を常用可能。「超一撃」状態でさらに性能が向上するアタッカー。</p><div class="tags"><span class="tag">常用デバフ</span><span class="tag">超一撃</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ペーネロペー(EX)</p></div><p class="card-desc">先制攻撃でデバフを入れやすく、高機動とダメージ軽減アビリティを併せ持つ。</p><div class="tags"><span class="tag htag">先制デバフ</span><span class="tag">軽減</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ケンプファー(EX)</p></div><p class="card-desc">2種類の攻撃力アップアビリティで火力が高い。扱いやすいMAP兵器も所持。</p><div class="tags"><span class="tag">W火力バフ</span><span class="tag">MAP兵器</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">キマリスヴィダール(EX)</p></div><p class="card-desc">ビーム耐性が高く、鉄血シリーズ特有の優秀なタグを持つ。対ビーム環境で輝く。</p><div class="tags"><span class="tag">対ビーム</span><span class="tag">鉄血タグ</span></div></div>
+        <div class="card"><div class="card-hdr"><p class="card-name">ヴァサーゴCB(EX)</p></div><p class="card-desc">長射程武装とMAP兵器によるデバフ付与が可能。地形適性も良く場所を選ばない。</p><div class="tags"><span class="tag">MAPデバフ</span><span class="tag">汎用性</span></div></div>
+      </div>
+    </section>
+
+    <!-- ════ SLIDE 5 ════ -->
+    <section class="slide tier-slide s5">
+      <div class="bg-a"></div>
+      <div class="bg-b"></div>
+      <header class="hdr">
+        <div class="title-group">
+          <h1>Tier2-3 注目機体</h1>
+          <p>トップ30入りを果たした実力派の4機体（Sランク相当）</p>
+        </div>
+        <div class="badge">S RANK</div>
+      </header>
+      <div class="grid">
+        <div class="card"><div class="card-hdr"><div><p class="card-name">ジャスティスガンダム(EX)</p><p class="card-sub">汎用デバフ＆継戦能力</p></div><div class="icon-box"><i class="fas fa-shield-alt"></i></div></div><p class="card-desc">EX武装で敵の攻撃力を35%減少させる強力なデバフを所持。さらに毎ターンEN5%回復のアビリティを持ち、長期戦でも息切れしにくい。水上以外の地形適性も高く、汎用性に優れる。</p><div class="tags"><span class="tag htag">攻撃35%減少</span><span class="tag">EN回復</span><span class="tag">汎用性◎</span></div></div>
+        <div class="card"><div class="card-hdr"><div><p class="card-name">サイコ・ザク(EX)</p><p class="card-sub">物理デバフ＆特殊攻撃</p></div><div class="icon-box"><i class="fas fa-crosshairs"></i></div></div><p class="card-desc">物理属性のデバフ付与が可能で、実弾主体の編成において火力を底上げできる。特殊武装のEX技も強力。対応パイロット（ダリル）がスウェー（回避）持ちのため、生存能力も高い。</p><div class="tags"><span class="tag htag">物理デバフ</span><span class="tag">特殊EX</span><span class="tag">高生存</span></div></div>
+        <div class="card"><div class="card-hdr"><div><p class="card-name">モンスターブラックドラゴン(EX)</p><p class="card-sub">広域妨害＆弱体化</p></div><div class="icon-box"><i class="fas fa-dragon"></i></div></div><p class="card-desc">EX武装で敵のMP減少と防御力減少を同時に付与できる稀有な妨害機体。射程が長く、遠距離から安全にデバフを撒ける。地形適性も幅広く、様々なステージで活躍が見込める。</p><div class="tags"><span class="tag htag">MP/防御減少</span><span class="tag">長射程</span><span class="tag">広域適性</span></div></div>
+        <div class="card"><div class="card-hdr"><div><p class="card-name">ル・シーニュ(EX)</p><p class="card-sub">被ダメ上昇＆EN効率</p></div><div class="icon-box"><i class="fas fa-bolt"></i></div></div><p class="card-desc">敵の被ダメージ上昇と防御ダウンを付与する武装を持ち、味方全体の火力を実質的に強化できる。EN効率が非常に良く、燃費を気にせず武装を連発できる点が魅力。地形適性も高い。</p><div class="tags"><span class="tag htag">被ダメ上昇</span><span class="tag">EN効率良</span><span class="tag">火力支援</span></div></div>
+      </div>
+    </section>
+
+    <!-- ════ SLIDE 6 ════ -->
+    <section class="slide s6">
+      <div class="bg-a"></div>
+      <div class="bg-b"></div>
+      <header class="hdr">
+        <div class="title-group">
+          <h1>無課金プレイヤー向けおすすめ</h1>
+          <p>リソースを集中させるべき機体と効率的な育成戦略</p>
+        </div>
+        <div class="badge"><i class="fas fa-chess-knight"></i><span>STRATEGY</span></div>
+      </header>
+      <div class="body">
+        <div class="col">
+          <div class="card hl">
+            <div class="card-hdr"><div class="card-icon" style="color:#4ade80"><i class="fas fa-tools"></i></div><p class="card-title">開発・生産の優先順位</p></div>
+            <ul class="cl">
+              <li class="ci"><i class="fas fa-check-circle chk"></i><p><span class="imp">SSR開発機体</span>が戦力の要。特に<span class="ubadge">G-3ガンダム</span>は火力が高く優秀。</p></li>
+              <li class="ci"><i class="fas fa-check-circle chk"></i><p><span class="ubadge">フルアーマーZZ(SSR)</span>や<span class="ubadge">ジオング</span>はUR並みの活躍が可能。</p></li>
+              <li class="ci"><i class="fas fa-check-circle chk"></i><p>MA枠なら<span class="ubadge">ビグ・ザム</span>、支援役には<span class="ubadge">トールギスII</span>を優先。</p></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-icon" style="color:#fbbf24"><i class="fas fa-star"></i></div><p class="card-title">ガチャURの狙い目・配布活用</p></div>
+            <ul class="cl">
+              <li class="ci"><i class="fas fa-check chk"></i><p>汎用性が高い<span class="ubadge">Zガンダム</span><span class="ubadge">ストフリ</span><span class="ubadge">F91</span>は長く使えるため、PU復刻時は石の使用を推奨。</p></li>
+              <li class="ci"><i class="fas fa-check chk"></i><p>イベント報酬の<span class="ubadge">ブルーディスティニー1号機</span>などは完凸を目指して周回する価値あり。</p></li>
+            </ul>
+          </div>
+          <div class="pbar">
+            <span>入手難易度目安:</span>
+            <div style="display:flex;align-items:center;">
+              <span class="ps" style="color:#4ade80">開発</span><i class="fas fa-chevron-right arr"></i>
+              <span class="ps" style="color:#60a5fa">配布</span><i class="fas fa-chevron-right arr"></i>
+              <span class="ps" style="color:#fbbf24">恒常UR</span><i class="fas fa-chevron-right arr"></i>
+              <span class="ps" style="color:#f87171">限定UR</span>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <div class="card-hdr"><div class="card-icon" style="color:#60a5fa"><i class="fas fa-users-cog"></i></div><p class="card-title">役割別・編成の黄金比</p></div>
+            <ul class="cl">
+              <li class="ci"><i class="fas fa-crosshairs chk"></i><p><strong>長射程エース x1</strong><br>射程5以上の攻撃手段を持つ機体（サザビー、Zなど）を主軸に据える。</p></li>
+              <li class="ci"><i class="fas fa-thumbs-down chk"></i><p><strong>デバフ支援 x1</strong><br>攻撃力/防御力ダウンや被ダメ上昇を付与できる機体でエースをサポート。</p></li>
+              <li class="ci"><i class="fas fa-shield-alt chk"></i><p><strong>耐久・壁役 x1</strong><br>支援防御や回避(スウェー)、脱出機能を持つ機体で味方を守る。</p></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-hdr"><div class="card-icon" style="color:#c084fc"><i class="fas fa-level-up-alt"></i></div><p class="card-title">育成リソースの優先順位</p></div>
+            <ul class="cl">
+              <li class="ci"><i class="fas fa-angle-double-right chk"></i><p>最優先は<span class="imp">命中率・EN管理・地形適性</span>の強化。攻撃が当たらなければ始まらない。</p></li>
+              <li class="ci"><i class="fas fa-angle-double-right chk"></i><p>次に火力を伸ばすアビリティや武装威力を強化。</p></li>
+              <li class="ci"><i class="fas fa-angle-double-right chk"></i><p>支援機体は覚醒値やタグ構成を最適化し、バフ/デバフの効果を最大化する。</p></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ SLIDE 7 ════ -->
+    <section class="slide s7">
+      <div class="bg-a"></div>
+      <div class="bg-b"></div>
+      <header class="hdr">
+        <div>
+          <h1>まとめと次アクション</h1>
+          <p>今回のTier評価の要点と、今すぐ始めるべき戦略</p>
+        </div>
+        <div class="badge"><i class="fas fa-flag-checkered"></i><span>CONCLUSION</span></div>
+      </header>
+      <div class="body">
+        <div class="col">
+          <div class="sec-title t-sum"><i class="fas fa-list-ul"></i><span>Tier表の要点まとめ</span></div>
+          <div class="sc"><div class="si"><i class="fas fa-crown"></i></div><div class="st"><h3>上位30機体（SSS〜S）を網羅</h3><p>環境を支配するのは<span class="hl">サザビー</span>や<span class="hl">ストフリ</span>等の長射程・高火力機体。これらを中心に編成を組むのが勝利への近道。</p></div></div>
+          <div class="sc"><div class="si"><i class="fas fa-balance-scale"></i></div><div class="st"><h3>モード別評価軸の違い</h3><p>高難易度は「<span class="hl">射程・継戦力</span>」、マスターリーグは「<span class="hl">タグ・機動力</span>」を重視。目的に応じて機体を使い分ける。</p></div></div>
+          <div class="sc"><div class="si"><i class="fas fa-wallet"></i></div><div class="st"><h3>無課金プレイヤーの戦略</h3><p><span class="hl">開発機体（SSR）</span>を主軸にしつつ、イベント配布機体を確実に回収。ガチャは汎用性の高い復刻URに絞って投資する。</p></div></div>
+        </div>
+        <div class="col">
+          <div class="sec-title t-act"><i class="fas fa-running"></i><span>次のアクション</span></div>
+          <div class="al">
+            <div class="as"><div class="sn">1</div><div class="sc2">手持ち機体の<span class="hl">タグ構成</span>を確認し、不足している役割（壁役・デバフ役など）を特定する。</div></div>
+            <div class="as"><div class="sn">2</div><div class="sc2">不足分を<span class="hl">開発機体（G-3、フルアーマーZZなど）</span>やイベント配布機体で補完し、育成を進める。</div></div>
+            <div class="as"><div class="sn">3</div><div class="sc2">Tier0/Tier1機体の<span class="hl">ピックアップ復刻スケジュール</span>をチェックし、計画的に石を貯める。</div></div>
+            <div class="as"><div class="sn">4</div><div class="sc2">週次でエターナルロードやマスターリーグの<span class="hl">メタ環境</span>を確認し、編成を微調整する。</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">最強機体を理解し、リソースを集中投資することで、無課金でも最前線で戦える！</div>
+    </section>
+
+  </div><!-- /wrapper -->
+</div><!-- /viewport -->
+
+<script>
+const TOTAL = 7;
+let current = 0;
+
+function scale() {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight - 56;
+  const s = Math.min(vw / 1280, vh / 720);
+  document.getElementById('wrapper').style.transform = `scale(${s})`;
+}
+
+function updateNav() {
+  document.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  document.getElementById('slide-counter').textContent = `${current + 1} / ${TOTAL}`;
+  document.getElementById('btn-prev').disabled = current === 0;
+  document.getElementById('btn-next').disabled = current === TOTAL - 1;
+}
+
+function goTo(n) {
+  document.querySelectorAll('section.slide')[current].classList.remove('active');
+  current = n;
+  document.querySelectorAll('section.slide')[current].classList.add('active');
+  updateNav();
+}
+
+function prev() { if (current > 0) goTo(current - 1); }
+function next() { if (current < TOTAL - 1) goTo(current + 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   prev();
+});
+
+window.addEventListener('resize', scale);
+scale();
+updateNav();
+</script>
+</body>
+</html>
